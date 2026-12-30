@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f8faf9;
+  --color-surface: #ffffff;
+  --color-subtle: #f1f4f2;
+  --color-moss: #edf4ef;
+  --color-moss-deep: #dce8df;
+  --color-forest: #14532d;
+  --color-forest-hover: #114526;
+  --color-emerald-eco: #16a34a;
+  --color-ink: #111a16;
+  --color-muted: #52625a;
+  --color-line: #e2e8e4;
+  --color-line-subtle: #edf1ee;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --color-canvas: #0d1310;
+    --color-surface: #141d18;
+    --color-subtle: #1c2621;
+    --color-moss: #182b20;
+    --color-moss-deep: #21392b;
+    --color-forest: #34d399;
+    --color-forest-hover: #10b981;
+    --color-emerald-eco: #34d399;
+    --color-ink: #e8f0eb;
+    --color-muted: #a3b3aa;
+    --color-line: #26332c;
+    --color-line-subtle: #1e2923;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  button, a, input, select, textarea {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Dark mode semantic palette remapping */
+html.dark .bg-white {
+  background-color: #141d18 !important;
+}
+html.dark .bg-white\/95 {
+  background-color: rgba(20, 29, 24, 0.94) !important;
+}
+html.dark .bg-white\/80 {
+  background-color: rgba(20, 29, 24, 0.85) !important;
+}
+html.dark .bg-\[\#f8faf9\] {
+  background-color: #0d1310 !important;
+}
+html.dark .bg-\[\#f8faf9\]\/60 {
+  background-color: rgba(13, 19, 16, 0.65) !important;
+}
+html.dark .bg-\[\#f1f4f2\] {
+  background-color: #1c2621 !important;
+}
+html.dark .bg-\[\#edf4ef\],
+html.dark .bg-\[\#edf4ef\]\/75,
+html.dark .bg-\[\#edf4ef\]\/70 {
+  background-color: #182b20 !important;
+}
+html.dark .bg-\[\#dce8df\],
+html.dark .bg-\[\#d1e0d5\] {
+  background-color: #21392b !important;
+}
+html.dark .bg-\[\#14532d\] {
+  background-color: #1b6639 !important;
+}
+html.dark .hover\:bg-\[\#114526\]:hover {
+  background-color: #227a45 !important;
+}
+html.dark .hover\:bg-\[\#f1f4f2\]:hover,
+html.dark .hover\:bg-\[\#f8faf9\]:hover {
+  background-color: #1e2a24 !important;
+}
+html.dark .hover\:bg-\[\#edf4ef\]:hover,
+html.dark .hover\:bg-\[\#edf4ef\]\/60:hover,
+html.dark .hover\:bg-\[\#dce8df\]:hover {
+  background-color: #203629 !important;
+}
+html.dark .hover\:bg-\[\#e2e8e4\]\/60:hover {
+  background-color: rgba(38, 51, 44, 0.7) !important;
+}
+html.dark .hover\:bg-\[\#fef2f2\]:hover {
+  background-color: rgba(127, 29, 29, 0.28) !important;
+}
+
+/* Text colors in dark mode */
+html.dark .text-\[\#111a16\] {
+  color: #e8f0eb !important;
+}
+html.dark .text-\[\#43534b\],
+html.dark .text-\[\#2c3832\],
+html.dark .text-\[\#1f2c26\] {
+  color: #c4d1c9 !important;
+}
+html.dark .text-\[\#52625a\] {
+  color: #a3b3aa !important;
+}
+html.dark .text-\[\#6a7a72\] {
+  color: #83948b !important;
+}
+html.dark .text-\[\#b8c4bc\] {
+  color: #4a5b52 !important;
+}
+html.dark .text-\[\#14532d\] {
+  color: #6ee7a0 !important;
+}
+html.dark .text-\[\#16a34a\] {
+  color: #34d399 !important;
+}
+html.dark .fill-\[\#16a34a\] {
+  fill: #34d399 !important;
+}
+html.dark .hover\:text-\[\#111a16\]:hover {
+  color: #f3f7f4 !important;
+}
+html.dark .hover\:text-\[\#14532d\]:hover {
+  color: #86efac !important;
+}
+html.dark .hover\:text-\[\#b91c1c\]:hover {
+  color: #fca5a5 !important;
+}
+html.dark .placeholder\:text-\[\#6a7a72\]::placeholder {
+  color: #6e7f76 !important;
+}
+
+/* Borders & dividers in dark mode */
+html.dark .border-\[\#e2e8e4\] {
+  border-color: #26332c !important;
+}
+html.dark .border-\[\#edf1ee\] {
+  border-color: #1e2923 !important;
+}
+html.dark .border-\[\#dce8df\],
+html.dark .border-\[\#d1e0d5\] {
+  border-color: #284233 !important;
+}
+html.dark .border-\[\#b8c4bc\],
+html.dark .border-\[\#c6d2c9\] {
+  border-color: #3a4c42 !important;
+}
+html.dark .hover\:border-\[\#b8c4bc\]:hover,
+html.dark .hover\:border-\[\#dce8df\]:hover {
+  border-color: #3c5446 !important;
+}
+html.dark .divide-\[\#e2e8e4\] > :not(:last-child) {
+  border-color: #26332c !important;
+}
+html.dark .divide-\[\#edf1ee\] > :not(:last-child) {
+  border-color: #1e2923 !important;
+}
+html.dark .focus\:border-\[\#14532d\]:focus {
+  border-color: #34d399 !important;
+}
+html.dark .accent-\[\#14532d\] {
+  accent-color: #22c55e !important;
+}
+
+/* Semantic status & alert colors in dark mode */
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/70 {
+  background-color: rgba(120, 53, 15, 0.25) !important;
+}
+html.dark .border-amber-200,
+html.dark .border-amber-200\/80 {
+  border-color: rgba(217, 119, 6, 0.35) !important;
+}
+html.dark .text-amber-900,
+html.dark .text-amber-950,
+html.dark .text-amber-800 {
+  color: #fde68a !important;
+}
+html.dark .text-amber-700,
+html.dark .text-amber-600 {
+  color: #fbbf24 !important;
+}
+html.dark .bg-\[\#fef2f2\] {
+  background-color: rgba(127, 29, 29, 0.28) !important;
+}
+html.dark .border-\[\#fecaca\] {
+  border-color: rgba(239, 68, 68, 0.38) !important;
+}
+html.dark .text-\[\#991b1b\],
+html.dark .text-\[\#b91c1c\] {
+  color: #fca5a5 !important;
+}
+html.dark .text-\[\#0c4a6e\] {
+  color: #7dd3fc !important;
+}
+html.dark .text-\[\#1d4ed8\] {
+  color: #93c5fd !important;
+}
+html.dark .text-\[\#3f6212\] {
+  color: #bef264 !important;
+}
+html.dark .text-\[\#9a3412\] {
+  color: #fdba74 !important;
+}
+
+/* Toast keeps high contrast */
+html.dark .bg-\[\#111a16\] {
+  background-color: #e8f0eb !important;
+  color: #0d1310 !important;
+}
+
+/* Keep Google Maps InfoWindow text crisp on Google's default white popup */
+html.dark .gm-style-iw .text-\[\#111a16\] {
+  color: #111a16 !important;
+}
+html.dark .gm-style-iw .text-\[\#14532d\] {
+  color: #14532d !important;
+}
+html.dark .gm-style-iw .text-\[\#52625a\] {
+  color: #52625a !important;
+}
+html.dark .gm-style-iw .text-\[\#16a34a\] {
+  color: #16a34a !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  aside, header, nav, .no-print {
+    display: none !important;
+  }
+  html.dark,
+  body {
+    background: #ffffff !important;
+    color: #111a16 !important;
+    color-scheme: light !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .print-clean {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+}

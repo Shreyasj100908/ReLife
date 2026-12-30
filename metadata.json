@@ -1,0 +1,6 @@
+{
+  "name": "ReLife",
+  "description": "ReLife — Material Second-Life Designer. Turn waste materials into ranked, practical engineering projects with AI photo detection, step-by-step instructions, safety tips, and waste utilization reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

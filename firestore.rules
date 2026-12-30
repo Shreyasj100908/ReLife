@@ -1,0 +1,251 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(ownerId) {
+      return isVerified() && request.auth.uid == ownerId;
+    }
+
+    function isValidImageKey(key) {
+      return key is string && key in [
+        'planter_stand',
+        'desk_organizer',
+        'wall_hanging',
+        'bottle_lamp',
+        'cable_organizer',
+        'bird_feeder'
+      ];
+    }
+
+    function isValidDifficulty(diff) {
+      return diff is string && diff in ['Beginner', 'Intermediate', 'Engineering'];
+    }
+
+    function isValidIdeaStatus(status) {
+      return status is string && status in ['saved', 'in_progress', 'completed'];
+    }
+
+    function isValidCommunityPostType(postType) {
+      return postType is string && postType in ['camp', 'need', 'offer'];
+    }
+
+    function isValidCommunityStatus(status) {
+      return status is string && status in ['active', 'closed'];
+    }
+
+    function isValidBoundedStringList(items, minLen, maxLen) {
+      return items is list
+        && items.size() >= minLen
+        && items.size() <= maxLen
+        && (items.size() == 0 || (items[0] is string && items[0].size() >= 1 && items[0].size() <= 240));
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['ownerId', 'displayName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'displayName', 'department', 'contactPhone', 'createdAt', 'updatedAt'])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 80
+        && (!('department' in data) || (data.department is string && data.department.size() <= 80))
+        && (!('contactPhone' in data) || (data.contactPhone is string && data.contactPhone.size() <= 24))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedIdea(data) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'summary', 'purpose', 'imageKey', 'difficulty',
+          'timeMinutes', 'utilizationPercent', 'estimatedMassGrams', 'estimatedCo2Grams',
+          'status', 'materials', 'tools', 'safetyTips', 'steps',
+          'engineeringNote', 'userNotes', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'summary', 'purpose', 'imageKey', 'difficulty',
+          'timeMinutes', 'utilizationPercent', 'estimatedMassGrams', 'estimatedCo2Grams',
+          'status', 'materials', 'tools', 'safetyTips', 'steps',
+          'engineeringNote', 'userNotes', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+        && data.summary is string && data.summary.size() >= 4 && data.summary.size() <= 400
+        && data.purpose is string && data.purpose.size() >= 2 && data.purpose.size() <= 60
+        && isValidImageKey(data.imageKey)
+        && isValidDifficulty(data.difficulty)
+        && data.timeMinutes is number && data.timeMinutes >= 5 && data.timeMinutes <= 600
+        && data.utilizationPercent is number && data.utilizationPercent >= 0 && data.utilizationPercent <= 100
+        && data.estimatedMassGrams is number && data.estimatedMassGrams >= 1 && data.estimatedMassGrams <= 50000
+        && data.estimatedCo2Grams is number && data.estimatedCo2Grams >= 0 && data.estimatedCo2Grams <= 100000
+        && isValidIdeaStatus(data.status)
+        && isValidBoundedStringList(data.materials, 1, 15)
+        && isValidBoundedStringList(data.tools, 0, 15)
+        && isValidBoundedStringList(data.safetyTips, 0, 10)
+        && isValidBoundedStringList(data.steps, 1, 15)
+        && data.engineeringNote is string && data.engineeringNote.size() <= 320
+        && data.userNotes is string && data.userNotes.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProjectHistory(data) {
+      return data.keys().hasAll([
+          'ownerId', 'ideaTitle', 'purpose', 'imageKey', 'difficulty', 'timeMinutes',
+          'utilizationPercent', 'reusedItems', 'materialCategories',
+          'reusedCount', 'totalInputCount', 'massDivertedGrams',
+          'co2AvoidedGrams', 'waterSavedLiters', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'ideaTitle', 'purpose', 'imageKey', 'difficulty', 'timeMinutes',
+          'utilizationPercent', 'reusedItems', 'materialCategories',
+          'reusedCount', 'totalInputCount', 'massDivertedGrams',
+          'co2AvoidedGrams', 'waterSavedLiters', 'createdAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ideaTitle is string && data.ideaTitle.size() >= 2 && data.ideaTitle.size() <= 100
+        && data.purpose is string && data.purpose.size() >= 2 && data.purpose.size() <= 60
+        && isValidImageKey(data.imageKey)
+        && isValidDifficulty(data.difficulty)
+        && data.timeMinutes is number && data.timeMinutes >= 5 && data.timeMinutes <= 600
+        && data.utilizationPercent is number && data.utilizationPercent >= 0 && data.utilizationPercent <= 100
+        && isValidBoundedStringList(data.reusedItems, 1, 20)
+        && isValidBoundedStringList(data.materialCategories, 1, 10)
+        && data.reusedCount is number && data.reusedCount >= 1 && data.reusedCount <= 200
+        && data.totalInputCount is number && data.totalInputCount >= 1 && data.totalInputCount <= 200
+        && data.massDivertedGrams is number && data.massDivertedGrams >= 1 && data.massDivertedGrams <= 50000
+        && data.co2AvoidedGrams is number && data.co2AvoidedGrams >= 0 && data.co2AvoidedGrams <= 100000
+        && data.waterSavedLiters is number && data.waterSavedLiters >= 0 && data.waterSavedLiters <= 50000
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCommunityPost(data) {
+      return data.keys().hasAll([
+          'ownerId', 'visibility', 'postType', 'title', 'description',
+          'locationText', 'eventDate', 'itemsTags', 'isAnonymous',
+          'contactName', 'contactPhone', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'visibility', 'postType', 'title', 'description',
+          'locationText', 'eventDate', 'itemsTags', 'isAnonymous',
+          'contactName', 'contactPhone', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.visibility == 'public'
+        && isValidCommunityPostType(data.postType)
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 100
+        && data.description is string && data.description.size() >= 8 && data.description.size() <= 600
+        && data.locationText is string && data.locationText.size() >= 2 && data.locationText.size() <= 120
+        && data.eventDate is string && data.eventDate.size() <= 40
+        && isValidBoundedStringList(data.itemsTags, 0, 8)
+        && data.isAnonymous is bool
+        && data.contactName is string && data.contactName.size() <= 60
+        && data.contactPhone is string && data.contactPhone.size() <= 24
+        && (data.isAnonymous == false || (data.contactName.size() == 0 && data.contactPhone.size() == 0))
+        && isValidCommunityStatus(data.status)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'department', 'contactPhone', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /savedIdeas/{ideaId} {
+      allow get: if isValidId(ideaId) && isOwner(existing().ownerId);
+      allow list: if isVerified() && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidId(ideaId)
+        && isVerified()
+        && isValidSavedIdea(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(ideaId)
+        && isOwner(existing().ownerId)
+        && isValidSavedIdea(incoming())
+        && existing().status != 'completed'
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['userNotes', 'updatedAt'])) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'userNotes', 'updatedAt']))
+        );
+      allow delete: if isValidId(ideaId) && isOwner(existing().ownerId);
+    }
+
+    match /projectHistory/{historyId} {
+      allow get: if isValidId(historyId) && isOwner(existing().ownerId);
+      allow list: if isVerified() && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidId(historyId)
+        && isVerified()
+        && isValidProjectHistory(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(historyId) && isOwner(existing().ownerId);
+    }
+
+    match /communityPosts/{postId} {
+      allow get: if isValidId(postId) && existing().visibility == 'public';
+      allow list: if resource.data.visibility == 'public';
+      allow create: if isValidId(postId)
+        && isVerified()
+        && isValidCommunityPost(incoming())
+        && incoming().status == 'active'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(postId)
+        && isOwner(existing().ownerId)
+        && isValidCommunityPost(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().visibility == existing().visibility
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(postId) && isOwner(existing().ownerId);
+    }
+  }
+}

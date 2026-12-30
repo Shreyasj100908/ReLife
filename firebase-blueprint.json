@@ -1,0 +1,369 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user preference record stored under /users/{userId}. Optional contactPhone is kept private to the owner and never exposed automatically.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name shown inside the ReLife workspace."
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional engineering branch or team label."
+        },
+        "contactPhone": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Optional phone number stored privately for auto-filling non-anonymous community posts if the user chooses."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "displayName", "createdAt", "updatedAt"]
+    },
+    "SavedIdea": {
+      "title": "Saved Project Idea",
+      "description": "An upcycling/second-life project blueprint saved by a user for reference, building, and completion tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user who saved this idea."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Project title."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 400,
+          "description": "Concise description of the second-life build."
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Intended purpose category."
+        },
+        "imageKey": {
+          "type": "string",
+          "enum": ["planter_stand", "desk_organizer", "wall_hanging", "bottle_lamp", "cable_organizer", "bird_feeder"],
+          "description": "Asset key mapped to local photography."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Engineering"],
+          "description": "Skill difficulty tier."
+        },
+        "timeMinutes": {
+          "type": "number",
+          "description": "Estimated build duration in minutes (5 to 600)."
+        },
+        "utilizationPercent": {
+          "type": "number",
+          "description": "Percentage of user's input waste utilized (0 to 100)."
+        },
+        "estimatedMassGrams": {
+          "type": "number",
+          "description": "Estimated grams of waste diverted."
+        },
+        "estimatedCo2Grams": {
+          "type": "number",
+          "description": "Estimated grams of CO2e avoided."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["saved", "in_progress", "completed"],
+          "description": "Current workflow state; completed is terminal for owner updates."
+        },
+        "materials": {
+          "type": "array",
+          "description": "Bounded list (max 15) of material line items."
+        },
+        "tools": {
+          "type": "array",
+          "description": "Bounded list (max 15) of required tools."
+        },
+        "safetyTips": {
+          "type": "array",
+          "description": "Bounded list (max 10) of safety precautions."
+        },
+        "steps": {
+          "type": "array",
+          "description": "Bounded list (max 15) of build instructions."
+        },
+        "engineeringNote": {
+          "type": "string",
+          "maxLength": 320,
+          "description": "First-year engineering concept explanation."
+        },
+        "userNotes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional personal build reflection or modification notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "summary",
+        "purpose",
+        "imageKey",
+        "difficulty",
+        "timeMinutes",
+        "utilizationPercent",
+        "estimatedMassGrams",
+        "estimatedCo2Grams",
+        "status",
+        "materials",
+        "tools",
+        "safetyTips",
+        "steps",
+        "engineeringNote",
+        "userNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectHistory": {
+      "title": "Project History Entry",
+      "description": "Immutable waste utilization report logged when a user completes a ReLife project.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "ideaTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Completed project title."
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Purpose category."
+        },
+        "imageKey": {
+          "type": "string",
+          "enum": ["planter_stand", "desk_organizer", "wall_hanging", "bottle_lamp", "cable_organizer", "bird_feeder"],
+          "description": "Local photography key."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Engineering"],
+          "description": "Build difficulty."
+        },
+        "timeMinutes": {
+          "type": "number",
+          "description": "Duration in minutes."
+        },
+        "utilizationPercent": {
+          "type": "number",
+          "description": "Waste utilization score between 0 and 100."
+        },
+        "reusedItems": {
+          "type": "array",
+          "description": "Bounded list (max 20) of reused material descriptions."
+        },
+        "materialCategories": {
+          "type": "array",
+          "description": "Bounded list (max 10) of normalized material categories for dashboard charts."
+        },
+        "reusedCount": {
+          "type": "number",
+          "description": "Total reused item count."
+        },
+        "totalInputCount": {
+          "type": "number",
+          "description": "Total input item count."
+        },
+        "massDivertedGrams": {
+          "type": "number",
+          "description": "Estimated grams diverted from landfill."
+        },
+        "co2AvoidedGrams": {
+          "type": "number",
+          "description": "Estimated grams of CO2e avoided."
+        },
+        "waterSavedLiters": {
+          "type": "number",
+          "description": "Estimated liters of water conserved."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "ideaTitle",
+        "purpose",
+        "imageKey",
+        "difficulty",
+        "timeMinutes",
+        "utilizationPercent",
+        "reusedItems",
+        "materialCategories",
+        "reusedCount",
+        "totalInputCount",
+        "massDivertedGrams",
+        "co2AvoidedGrams",
+        "waterSavedLiters",
+        "createdAt"
+      ]
+    },
+    "CommunityPost": {
+      "title": "Community Camp or Requirement Post",
+      "description": "Public community board entry for recycling camps, individual needs, or free item offers. Anonymous by default; contactName and contactPhone are strictly optional and opt-in.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the post creator (never displayed publicly)."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Explicit visibility flag queried by public list requests."
+        },
+        "postType": {
+          "type": "string",
+          "enum": ["camp", "need", "offer"],
+          "description": "Type of post: recycling camp, individual requirement, or free item offer."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100,
+          "description": "Short headline for the camp, need, or offer."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 600,
+          "description": "Details about accepted items, schedule, or request."
+        },
+        "locationText": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "City, campus, or neighborhood text."
+        },
+        "eventDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional date/time label for recycling camps."
+        },
+        "itemsTags": {
+          "type": "array",
+          "description": "Bounded list (max 8) of accepted/requested material tags."
+        },
+        "isAnonymous": {
+          "type": "boolean",
+          "description": "If true, author displays as Anonymous Member and contact fields must be empty."
+        },
+        "contactName": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional display name shown publicly only when isAnonymous is false."
+        },
+        "contactPhone": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Optional phone number shown publicly only when isAnonymous is false."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "closed"],
+          "description": "Whether the camp/need/offer is currently open."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "visibility",
+        "postType",
+        "title",
+        "description",
+        "locationText",
+        "eventDate",
+        "itemsTags",
+        "isAnonymous",
+        "contactName",
+        "contactPhone",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Per-user workspace profile with optional private contact phone."
+    },
+    "/savedIdeas/{ideaId}": {
+      "schema": { "$ref": "SavedIdea" },
+      "description": "Per-user saved second-life project ideas."
+    },
+    "/projectHistory/{historyId}": {
+      "schema": { "$ref": "ProjectHistory" },
+      "description": "Per-user immutable completed project & waste utilization reports."
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "CommunityPost" },
+      "description": "Public community board for recycling camps, individual needs, and item offers."
+    }
+  }
+}
